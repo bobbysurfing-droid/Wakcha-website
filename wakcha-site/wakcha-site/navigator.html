@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ABLE Account Navigator | Wakcha Group</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Georgia ABLE account education and eligibility checker. Protect your benefits while saving for disability-related expenses.">
+    <style>
+        :root {
+            --primary: #01687A;
+            --primary-light: #B3DFE6;
+            --accent: #A08982;
+            --bg: #FFFFFF;
+            --card-bg: #F9FAFB;
+            --border: #E5E7EB;
+            --text-main: #111827;
+            --text-muted: #6B7280;
+            --success: #059669;
+            --success-bg: #D1FAE5;
+            --warning: #D97706;
+            --warning-bg: #FEF3C7;
+            --info-bg: #DBEAFE;
+            --radius-lg: 12px;
+            --radius-full: 999px;
+            --shadow: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+            --transition: 0.2s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .header {
+            background: white;
+            border-bottom: 2px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+
+        .header-tag {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #02556A 100%);
+            color: white;
+            padding: 3rem 1.5rem 2.5rem;
+        }
+
+        .hero-content {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            margin: 0 0 1rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.125rem;
+            margin: 0 0 1.5rem;
+            opacity: 0.95;
+            max-width: 700px;
+        }
+
+        .trust-banner {
+            background: rgba(255,255,255,0.15);
+            border-radius: var(--radius-lg);
+            padding: 1rem 1.25rem;
+            margin-top: 1.5rem;
+            font-size: 0.9375rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .trust-banner strong {
+            display: block;
+            margin-bottom: 0.25rem;
+            font-size: 1rem;
+        }
+
+        .nav-tabs {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 70px;
+            z-index: 90;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-tabs-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            padding: 1rem 1.5rem;
+            font-size: 0.9375rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            white-space: nowrap;
+            transition: all var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-tab:hover {
+            color: var(--primary);
+            background: var(--card-bg);
+        }
+
+        .nav-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 3rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card h2 {
+            margin: 0 0 0.5rem;
+            font-size: 1.5rem;
+            color: var(--text-main);
+        }
+
+        .card h3 {
+            margin: 0 0 1rem;
+            font-size: 1.125rem;
+            color: var(--primary);
+        }
+
+        .card p {
+            margin: 0 0 1rem;
+            color: var(--text-muted);
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .result-box {
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            margin-top: 1rem;
+            display: none;
+            border-left: 4px solid;
+        }
+
+        .result-box.show {
+            display: block;
+        }
+
+        .result-box p {
+            margin: 0.5rem 0;
+        }
+
+        .result-box p:first-child {
+            margin-top: 0;
+        }
+
+        .result-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .result-success {
+            background: var(--success-bg);
+            border-left-color: var(--success);
+        }
+
+        .result-warning {
+            background: var(--warning-bg);
+            border-left-color: var(--warning);
+        }
+
+        .result-info {
+            background: var(--info-bg);
+            border-left-color: var(--primary);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-full);
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #02556A;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-light);
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0;
+        }
+
+        .checklist li {
+            padding: 0.75rem 0 0.75rem 2rem;
+            position: relative;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .checklist li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .radio-option,
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .radio-option:hover,
+        .checkbox-option:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .radio-option input,
+        .checkbox-option input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .info-box {
+            background: var(--info-bg);
+            border: 1px solid var(--primary);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            margin: 1.5rem 0;
+        }
+
+        .info-box strong {
+            color: var(--primary);
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, var(--primary) 0%, #02556A 100%);
+            color: white;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .cta-box h3 {
+            margin: 0 0 1rem;
+            font-size: 1.5rem;
+        }
+
+        .cta-box p {
+            margin: 0 0 1.5rem;
+            opacity: 0.95;
+        }
+
+        .georgia-badge {
+            display: inline-block;
+            background: var(--success);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-full);
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer {
+            background: var(--card-bg);
+            border-top: 1px solid var(--border);
+            padding: 2rem 1.5rem;
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--card-bg);
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .expense-tracker {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .expense-input-group {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr auto;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .expense-input-group input,
+        .expense-input-group select {
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            font-size: 0.9375rem;
+        }
+
+        .expense-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .expense-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            margin-bottom: 0.5rem;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 0.25rem;
+        }
+
+        .tag-qde {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+
+        .tag-non-qde {
+            background: var(--warning-bg);
+            color: var(--warning);
+        }
+
+        .remove-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.25rem;
+            padding: 0.25rem;
+            margin-left: 0.5rem;
+        }
+
+        .remove-btn:hover {
+            color: #DC2626;
+        }
+
+        .totals-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .flip-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .flip-card {
+            perspective: 1000px;
+            height: 220px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            box-shadow: var(--shadow-lg);
+            border: 2px solid var(--border);
+        }
+
+        .flip-card-front {
+            background: linear-gradient(135deg, var(--primary) 0%, #02556A 100%);
+            color: white;
+        }
+
+        .flip-card-back {
+            background: white;
+            transform: rotateY(180deg);
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .flip-card-emoji {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .flip-card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .flip-card-subtitle {
+            font-size: 0.813rem;
+            opacity: 0.9;
+            text-align: center;
+            margin-top: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .flip-card-back h4 {
+            color: var(--primary);
+            margin: 0 0 0.75rem;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .flip-card-back ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            list-style: disc;
+            color: var(--text-main);
+            font-size: 0.875rem;
+        }
+
+        .flip-card-back li {
+            margin-bottom: 0.4rem;
+            line-height: 1.4;
+        }
+
+        .flip-instruction {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9375rem;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .expense-input-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .totals-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .flip-cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav style="background: white; border-bottom: 2px solid var(--border); padding: 1rem 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+        <div style="max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; display: flex; justify-content: center; gap: 2rem;">
+            <a href="/" style="text-decoration: none; color: var(--text-muted); font-weight: 500; font-size: 1rem; transition: color 0.2s;">HOME</a>
+            <a href="/navigator.html" style="text-decoration: none; color: var(--primary); font-weight: 500; font-size: 1rem; transition: color 0.2s;">ABLE Navigator</a>
+            <a href="/about.html" style="text-decoration: none; color: var(--text-muted); font-weight: 500; font-size: 1rem; transition: color 0.2s;">About</a>
+            <a href="/blog.html" style="text-decoration: none; color: var(--text-muted); font-weight: 500; font-size: 1rem; transition: color 0.2s;">Blog</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h1>ABLE Account Navigator</h1>
+            <p class="hero-subtitle">Save money and keep your SSI, Medicaid, and other benefits. ABLE accounts are federally protected savings accounts for people with disabilities.</p>
+            
+            <div class="trust-banner">
+                <strong>✓ ABLE accounts protect your benefits</strong>
+                Up to $100,000 in your ABLE account doesn't count against SSI resource limits. All ABLE savings are excluded from Medicaid eligibility. This is federal law.
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-tabs">
+        <div class="nav-tabs-content">
+            <button class="nav-tab active" onclick="showSection('overview')">Overview</button>
+            <button class="nav-tab" onclick="showSection('expenses')">How ABLE Can Be Used</button>
+            <button class="nav-tab" onclick="showSection('eligibility')">Am I Eligible?</button>
+            <button class="nav-tab" onclick="showSection('georgia')">Georgia STABLE</button>
+            <button class="nav-tab" onclick="showSection('tracker')">Expense Tracker</button>
+            <button class="nav-tab" onclick="showSection('resources')">Resources</button>
+            <button class="nav-tab" onclick="showSection('about')">About</button>
+            <button class="nav-tab" onclick="showSection('contact')">Contact</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Overview Section -->
+        <div id="overview" class="section active">
+            <div class="card">
+                <h2>What is an ABLE Account?</h2>
+                <p>An ABLE (Achieving a Better Life Experience) account is a tax-advantaged savings account for individuals with disabilities. Think of it like a 529 education savings plan, but for disability-related expenses.</p>
+                
+                <ul class="checklist">
+                    <li>Save up to $19,000 per year (2025 limit)</li>
+                    <li>First $100,000 doesn't count against SSI resource limits</li>
+                    <li>All ABLE savings are excluded from Medicaid eligibility</li>
+                    <li>Earnings grow tax-free when used for qualified expenses</li>
+                    <li>Family and friends can contribute to your account</li>
+                    <li>If you work, you can save additional money beyond the $19,000 limit</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Who Can Use ABLE Accounts?</h3>
+                <p>You may be eligible if:</p>
+                <ul class="checklist">
+                    <li>Your disability began before age 26 (expanding to age 46 in 2026)</li>
+                    <li>You receive SSI, SSDI, or have a disability certification</li>
+                    <li>You are a U.S. citizen or resident</li>
+                </ul>
+            </div>
+
+            <div class="cta-box">
+                <h3>Ready to Get Started?</h3>
+                <p>Check your eligibility and learn about opening a Georgia STABLE account.</p>
+                <button class="btn btn-secondary" onclick="showSection('eligibility')">Check Eligibility</button>
+            </div>
+        </div>
+
+        <!-- How ABLE Can Be Used Section -->
+        <div id="expenses" class="section">
+            <div class="card">
+                <h2>Qualified Disability Expenses (QDEs)</h2>
+                <p>ABLE money can be used for expenses that help you maintain or improve your health, independence, and quality of life. These are called Qualified Disability Expenses.</p>
+            </div>
+
+            <p class="flip-instruction">👆 Click any category to see specific examples</p>
+
+            <div class="flip-cards-grid">
+                <!-- Housing Card -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="flip-card-emoji">🏠</div>
+                            <h3 class="flip-card-title">Housing</h3>
+                            <p class="flip-card-subtitle">Click to see examples</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>🏠 Housing Expenses</h4>
+                            <ul>
+                                <li>Rent or mortgage payments</li>
+                                <li>Utilities (electric, gas, water)</li>
+                                <li>Property taxes and insurance</li>
+                                <li>Home modifications (ramps, grab bars)</li>
+                                <li>Maintenance and repairs</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transportation Card -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="flip-card-emoji">🚗</div>
+                            <h3 class="flip-card-title">Transportation</h3>
+                            <p class="flip-card-subtitle">Click to see examples</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>🚗 Transportation Expenses</h4>
+                            <ul>
+                                <li>Vehicle purchase or lease</li>
+                                <li>Gas and maintenance</li>
+                                <li>Auto insurance</li>
+                                <li>Uber, Lyft, or taxi rides</li>
+                                <li>Public transportation passes</li>
+                                <li>Vehicle modifications</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education Card -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="flip-card-emoji">📚</div>
+                            <h3 class="flip-card-title">Education</h3>
+                            <p class="flip-card-subtitle">Click to see examples</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>📚 Education Expenses</h4>
+                            <ul>
+                                <li>Tuition and fees</li>
+                                <li>Books and supplies</li>
+                                <li>Tutoring services</li>
+                                <li>Educational software</li>
+                                <li>Room and board (if enrolled)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Health Care Card -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="flip-card-emoji">🏥</div>
+                            <h3 class="flip-card-title">Health Care</h3>
+                            <p class="flip-card-subtitle">Click to see examples</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>🏥 Health Care Expenses</h4>
+                            <ul>
+                                <li>Insurance premiums and copays</li>
+                                <li>Prescription medications</li>
+                                <li>Medical equipment</li>
+                                <li>Therapy (PT, OT, speech)</li>
+                                <li>Mental health services</li>
+                                <li>Dental and vision care</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Employment Card -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="flip-card-emoji">💼</div>
+                            <h3 class="flip-card-title">Employment</h3>
+                            <p class="flip-card-subtitle">Click to see examples</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>💼 Employment Expenses</h4>
+                            <ul>
+                                <li>Job coaching and training</li>
+                                <li>Work uniforms and equipment</li>
+                                <li>Professional development</li>
+                                <li>Job search assistance</li>
+                                <li>Workplace accommodations</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Assistive Technology Card -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="flip-card-emoji">🦽</div>
+                            <h3 class="flip-card-title">Assistive Tech</h3>
+                            <p class="flip-card-subtitle">Click to see examples</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>🦽 Assistive Technology</h4>
+                            <ul>
+                                <li>Wheelchairs and mobility aids</li>
+                                <li>Communication devices</li>
+                                <li>Computer adaptive equipment</li>
+                                <li>Hearing aids and accessories</li>
+                                <li>Smart home technology</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personal Support Card -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="flip-card-emoji">🤝</div>
+                            <h3 class="flip-card-title">Personal Support</h3>
+                            <p class="flip-card-subtitle">Click to see examples</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>🤝 Personal Support Services</h4>
+                            <ul>
+                                <li>Personal care attendants</li>
+                                <li>Home health aides</li>
+                                <li>Respite care</li>
+                                <li>Adult day programs</li>
+                                <li>Independent living support</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Financial/Legal Card -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="flip-card-emoji">📋</div>
+                            <h3 class="flip-card-title">Financial/Legal</h3>
+                            <p class="flip-card-subtitle">Click to see examples</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>📋 Financial & Legal Services</h4>
+                            <ul>
+                                <li>Financial management services</li>
+                                <li>Legal fees</li>
+                                <li>Tax preparation</li>
+                                <li>Administrative expenses</li>
+                                <li>Banking fees</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>Important:</strong> These are examples of common qualified expenses. The key is that expenses must help maintain or improve your health, independence, or quality of life. Keep receipts and documentation for all ABLE withdrawals.
+            </div>
+
+            <div class="cta-box">
+                <h3>Ready to Start Saving?</h3>
+                <p>See if you're eligible to open a Georgia STABLE account.</p>
+                <button class="btn btn-secondary" onclick="showSection('eligibility')">Check Eligibility</button>
+            </div>
+        </div>
+
+        <!-- Eligibility Section -->
+        <div id="eligibility" class="section">
+            <div class="card">
+                <h2>ABLE Eligibility Checker</h2>
+                <p>Answer these questions to see if you may qualify for an ABLE account.</p>
+
+                <div class="form-group">
+                    <label><strong>Step 1: When did your disability begin?</strong></label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="age" value="before26" onchange="handleAgeChange(this)">
+                            <span>Before age 26</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="age" value="after26" onchange="handleAgeChange(this)">
+                            <span>Between age 26 and 45</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="age" value="notsure" onchange="handleAgeChange(this)">
+                            <span>Not sure / Need help determining this</span>
+                        </label>
+                    </div>
+                    <div id="age-result" class="result-box"></div>
+                </div>
+
+                <div class="form-group">
+                    <label><strong>Step 2: Do you receive any of these benefits or certifications?</strong></label>
+                    <p style="font-size: 0.875rem; color: var(--text-muted);">Check all that apply</p>
+                    <div class="checkbox-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="benefit" value="ssi">
+                            <span>SSI (Supplemental Security Income)</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="benefit" value="ssdi">
+                            <span>SSDI (Social Security Disability Insurance)</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="benefit" value="cert">
+                            <span>I have a disability certification from my doctor</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="benefit" value="none">
+                            <span>None of these (but I may qualify for certification)</span>
+                        </label>
+                    </div>
+                    <div id="benefit-result" class="result-box"></div>
+                </div>
+
+                <div id="step3" class="form-group" style="display: none;">
+                    <div class="result-box result-success show">
+                        <p><strong>You likely qualify for an ABLE account!</strong></p>
+                        <p>Next steps:</p>
+                        <ul style="margin: 0.5rem 0 0 1.5rem;">
+                            <li>Review Georgia STABLE program details</li>
+                            <li>Gather required documents (SSA award letter or doctor's certification)</li>
+                            <li>Open your account online at <a href="https://georgiastable.com" target="_blank" style="color: var(--primary); text-decoration: none;">georgiastable.com</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-box">
+                <h3>Need Help Applying?</h3>
+                <p>Wakcha Group offers personalized guidance for ABLE accounts, wage reporting, and benefits coordination.</p>
+                <a href="/cdn-cgi/l/email-protection#20424f4242594c554341530e494e464f60474d41494c0e434f4d" class="btn btn-secondary">Contact Bobby Lucas</a>
+            </div>
+        </div>
+
+        <!-- Georgia STABLE Section -->
+        <div id="georgia" class="section">
+            <span class="georgia-badge">Georgia Residents</span>
+            
+            <div class="card">
+                <h2>Georgia STABLE Program</h2>
+                <p>Georgia STABLE is the state's official ABLE program. Any eligible person can open a Georgia STABLE account regardless of where they live, but Georgia residents may receive additional state benefits.</p>
+
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">$25</div>
+                        <div class="stat-label">Minimum to Open</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">$1</div>
+                        <div class="stat-label">Minimum Contribution</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">$19,000</div>
+                        <div class="stat-label">Annual Limit (2025)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>How to Open Your Georgia STABLE Account</h3>
+                <ol style="margin: 1rem 0 1rem 1.5rem;">
+                    <li style="margin-bottom: 0.75rem;"><strong>Visit <a href="https://georgiastable.com" target="_blank" style="color: var(--primary); text-decoration: none;">georgiastable.com</a></strong> - Online application takes 10-15 minutes</li>
+                    <li style="margin-bottom: 0.75rem;"><strong>Provide proof of eligibility:</strong>
+                        <ul style="margin: 0.5rem 0 0 1.5rem;">
+                            <li>SSI/SSDI award letter, OR</li>
+                            <li>Disability certification from licensed physician</li>
+                        </ul>
+                    </li>
+                    <li style="margin-bottom: 0.75rem;"><strong>Choose investment option</strong> - Conservative, moderate, or aggressive portfolio</li>
+                    <li style="margin-bottom: 0.75rem;"><strong>Make initial deposit</strong> - Minimum $25 to activate account</li>
+                    <li><strong>Set up contributions</strong> - One-time, recurring, or payroll deduction</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h3>Georgia STABLE Features</h3>
+                <table>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Details</th>
+                    </tr>
+                    <tr>
+                        <td>Opening Minimum</td>
+                        <td>$25</td>
+                    </tr>
+                    <tr>
+                        <td>Subsequent Contributions</td>
+                        <td>$1 minimum</td>
+                    </tr>
+                    <tr>
+                        <td>Annual Contribution Limit</td>
+                        <td>$19,000 (2025)</td>
+                    </tr>
+                    <tr>
+                        <td>ABLE to Work</td>
+                        <td>Additional contributions up to Federal Poverty Level or wages</td>
+                    </tr>
+                    <tr>
+                        <td>Debit Card</td>
+                        <td>Available for account holders</td>
+                    </tr>
+                    <tr>
+                        <td>Investment Options</td>
+                        <td>Multiple portfolios managed by investment professionals</td>
+                    </tr>
+                    <tr>
+                        <td>Account Fees</td>
+                        <td>Low annual maintenance fee (check current rates)</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="info-box">
+                <strong>ABLE to Work Provision</strong><br>
+                If you work and don't have an employer retirement plan, you can contribute an additional amount beyond the $19,000 annual limit. For 2025, this amount is up to your gross wages or the Federal Poverty Level (approximately $15,060), whichever is less.
+            </div>
+
+            <div class="cta-box">
+                <h3>Open Your Georgia STABLE Account Today</h3>
+                <p>Visit the official Georgia STABLE website to get started.</p>
+                <a href="https://georgiastable.com" target="_blank" class="btn btn-secondary">Visit GeorgiaSTABLE.com</a>
+            </div>
+        </div>
+
+        <!-- Expense Tracker Section -->
+        <div id="tracker" class="section">
+            <div class="card">
+                <h2>ABLE Expense Tracker</h2>
+                <p>Track your qualified disability expenses (QDEs) and contributions. This helps you stay within annual limits and prepare for tax time.</p>
+            </div>
+
+            <div class="expense-tracker">
+                <h3 style="margin-top: 0;">Add Expense</h3>
+                <div class="expense-input-group">
+                    <input type="text" id="expense-description" placeholder="Description (e.g., Physical therapy)">
+                    <input type="date" id="expense-date">
+                    <input type="number" id="expense-amount" placeholder="Amount" step="0.01">
+                    <select id="expense-category">
+                        <option value="">Select Type</option>
+                        <option value="qde">Qualified Expense (QDE)</option>
+                        <option value="non-qde">Non-Qualified / Unsure</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="addExpense()">Add</button>
+                </div>
+
+                <div id="expense-list" class="expense-list"></div>
+
+                <div class="totals-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Qualified (QDE)</div>
+                        <div class="stat-number" id="qde-total" style="font-size: 1.5rem;">$0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Non-Qualified</div>
+                        <div class="stat-number" id="non-qde-total" style="font-size: 1.5rem;">$0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Remaining 2025 Limit</div>
+                        <div class="stat-number" id="remaining-limit" style="font-size: 1.5rem;">$19,000.00</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>Note:</strong> This tracker is for your personal records only. Always keep receipts and documentation for tax purposes. Consult with a tax professional about your specific situation.
+            </div>
+
+            <div class="card" style="margin-top: 2rem; border: 2px solid var(--primary); background: var(--info-bg);">
+                <h3 style="color: var(--primary); margin-top: 0;">If you want a second set of eyes</h3>
+                <p>Many people use these tools on their own. Others reach a point where a short conversation helps them confirm they're on the right track—or avoid a mistake. Guidance is available, but only if it's useful.</p>
+                <p style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1rem;">Educational only. No medical or legal advice.</p>
+                <a href="#contact" onclick="showSection('contact')" class="btn btn-secondary">Talk it through (optional)</a>
+            </div>
+        </div>
+
+        <!-- Resources Section -->
+        <div id="resources" class="section">
+            <div class="card">
+                <h2>Official ABLE Resources</h2>
+                <ul style="margin: 1rem 0 0 1.5rem; line-height: 1.8;">
+                    <li><strong>Georgia STABLE Program:</strong> <a href="https://georgiastable.com" target="_blank" style="color: var(--primary);">georgiastable.com</a></li>
+                    <li><strong>ABLE National Resource Center:</strong> <a href="https://www.ablenrc.org" target="_blank" style="color: var(--primary);">ablenrc.org</a> - Compare all state programs</li>
+                    <li><strong>Social Security Administration:</strong> <a href="https://www.ssa.gov/ssi/" target="_blank" style="color: var(--primary);">SSI & SSDI information</a></li>
+                    <li><strong>IRS ABLE Information:</strong> <a href="https://www.irs.gov/government-entities/federal-state-local-governments/able-accounts-tax-benefit-for-people-with-disabilities" target="_blank" style="color: var(--primary);">Tax rules & guidance</a></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Common Questions</h3>
+                
+                <p><strong>Will an ABLE account affect my SSI or Medicaid?</strong></p>
+                <p>No, with important limits: The first $100,000 in your ABLE account does not count toward the $2,000 SSI resource limit. All ABLE savings are excluded from Medicaid eligibility. However, if your ABLE balance exceeds $100,000, your SSI payments will be suspended (but not terminated) until the balance drops below $100,000.</p>
+
+                <p><strong>Can I have both an ABLE account and a Special Needs Trust?</strong></p>
+                <p>Yes! ABLE accounts and Special Needs Trusts serve different purposes and can work together. ABLE accounts give you more control and flexibility for everyday expenses.</p>
+
+                <p><strong>What happens if I use ABLE money for non-qualified expenses?</strong></p>
+                <p>You'll pay income tax plus a 10% penalty on the earnings portion of non-qualified withdrawals. However, the contributions themselves are always tax-free since they were made with after-tax dollars.</p>
+
+                <p><strong>Can my family contribute to my ABLE account?</strong></p>
+                <p>Yes! Anyone can contribute to your ABLE account - family, friends, employers. All contributions count toward your annual $19,000 limit.</p>
+
+                <p><strong>What if I move to another state?</strong></p>
+                <p>You can keep your existing ABLE account or transfer to your new state's program. Most people choose the program with the best investment options and lowest fees, regardless of their state of residence.</p>
+            </div>
+
+            <div class="card">
+                <h3>Georgia-Specific Resources</h3>
+                <ul style="margin: 1rem 0 0 1.5rem; line-height: 1.8;">
+                    <li><strong><a href="https://dfcs.georgia.gov/services/how-do-i-apply-medicaid" target="_blank" style="color: var(--primary); text-decoration: none;">Georgia Division of Family & Children Services</a>:</strong> Medicaid questions and applications</li>
+                    <li><strong><a href="https://gvs.georgia.gov/" target="_blank" style="color: var(--primary); text-decoration: none;">Georgia Vocational Rehabilitation Agency</a>:</strong> Employment support and ABLE coordination</li>
+                    <li><strong><a href="https://gcdd.org/" target="_blank" style="color: var(--primary); text-decoration: none;">Georgia Council on Developmental Disabilities</a>:</strong> Advocacy and resources</li>
+                    <li><strong><a href="https://www.silcga.org/cils/" target="_blank" style="color: var(--primary); text-decoration: none;">Centers for Independent Living</a>:</strong> Benefits counseling and peer support (find your local CIL)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- About Section -->
+        <div id="about" class="section">
+            <div class="card">
+                <h2>About</h2>
+                <p>Bobby Lucas built this tool because he saw how fear-based messaging around ABLE accounts kept people from using them.</p>
+                
+                <p>He spent years in federal law enforcement and policy advocacy. During that career, he learned to excel quietly with cerebral palsy. When benefits rules changed to allow work and savings without penalty, he noticed how the language still scared people away from opportunity.</p>
+                
+                <p>This navigator exists to flip that script. ABLE accounts aren't about what you might lose—they're about what you can build. The goal is planning self-agency: helping you create and plan your own unique life's journey.</p>
+                
+                <p>Bobby stepped away from a career he loved to help others navigate their journey. He's not an expert—he's someone with lived experience who believes your circumstances can become your superpower for building financial foundations.</p>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div id="contact" class="section">
+            <div class="card">
+                <h2>Let's talk it through</h2>
+                <p>If a short conversation would help, reach out. If not, the tools are here to use anytime.</p>
+                
+                <div class="info-box" style="margin: 1.5rem 0;">
+                    <strong>Please do not include medical details.</strong> Share only what's needed to route your question.
+                </div>
+
+                <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" style="margin-top: 1.5rem;">
+                    <input type="hidden" name="form-name" value="contact">
+                    <p style="display: none;">
+                        <label>Don't fill this out if you're human: <input name="bot-field"></label>
+                    </p>
+
+                    <div style="margin-bottom: 1rem;">
+                        <label for="name" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Name *</label>
+                        <input type="text" id="name" name="name" required style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: var(--radius-lg); font-size: 1rem;">
+                    </div>
+
+                    <div style="margin-bottom: 1rem;">
+                        <label for="email" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Email *</label>
+                        <input type="email" id="email" name="email" required style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: var(--radius-lg); font-size: 1rem;">
+                    </div>
+
+                    <div style="margin-bottom: 1rem;">
+                        <label for="topic" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Topic *</label>
+                        <select id="topic" name="topic" required style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: var(--radius-lg); font-size: 1rem;">
+                            <option value="">Select a topic</option>
+                            <option value="ABLE">ABLE</option>
+                            <option value="Benefits">Benefits</option>
+                            <option value="Work">Work</option>
+                            <option value="Health navigation">Health navigation</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-bottom: 1rem;">
+                        <label for="phone" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Phone (optional)</label>
+                        <input type="tel" id="phone" name="phone" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: var(--radius-lg); font-size: 1rem;">
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <label for="message" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Message *</label>
+                        <textarea id="message" name="message" required rows="5" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: var(--radius-lg); font-size: 1rem; font-family: inherit; resize: vertical;"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p><strong>Disclaimer:</strong> This page provides educational information only and is not legal, tax, or investment advice. Always confirm details with your state ABLE program, Social Security Administration, IRS, and qualified professionals before making financial decisions.</p>
+        <p style="margin-top: 1rem;">Built by Bobby Lucas | Wakcha Group | <a href="/cdn-cgi/l/email-protection#2c4e434e4e5540594f4d5f0245424a436c4b414d4540024f4341" style="color: var(--primary);"><span class="__cf_email__" data-cfemail="ccaea3aeaeb5a0b9afadbfe2a5a2aaa38caba1ada5a0e2afa3a1">[email&#160;protected]</span></a></p>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        console.log('=== ABLE Navigator Script Loading ===');
+        console.log('Script element found and executing');
+        
+        let expenses = [];
+        let totalContributed = 0;
+        
+        // Check DOM is ready
+        if (document.readyState === 'loading') {
+            console.log('DOM still loading...');
+            document.addEventListener('DOMContentLoaded', function() {
+                console.log('DOM now ready!');
+                initializePageCheck();
+            });
+        } else {
+            console.log('DOM already loaded');
+            initializePageCheck();
+        }
+        
+        function initializePageCheck() {
+            console.log('Checking page elements...');
+            const sections = ['overview', 'expenses', 'eligibility', 'georgia', 'tracker', 'resources', 'about', 'contact'];
+            sections.forEach(id => {
+                const el = document.getElementById(id);
+                console.log(`  Section "${id}": ${el ? '✓ FOUND' : '✗ NOT FOUND'}`);
+            });
+            
+            const tabs = document.querySelectorAll('.nav-tab');
+            console.log(`  Navigation tabs: ${tabs.length} found`);
+        }
+
+        function showSection(sectionId) {
+            console.log('showSection called with:', sectionId);
+            
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            const activeSection = document.getElementById(sectionId);
+            if (activeSection) {
+                activeSection.classList.add('active');
+                console.log('Section activated:', sectionId);
+            } else {
+                console.error('Section not found:', sectionId);
+            }
+
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => {
+                const onclick = tab.getAttribute('onclick') || '';
+                if (onclick.includes(sectionId)) {
+                    tab.classList.add('active');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleAgeChange(radio) {
+            const resultBox = document.getElementById('age-result');
+
+            if (radio.value === 'before26') {
+                resultBox.className = 'result-box result-success show';
+                resultBox.innerHTML = '<p><strong>Good news:</strong> You meet the original age of onset requirement (before 26).</p>';
+            } else if (radio.value === 'after26') {
+                resultBox.className = 'result-box result-info show';
+                resultBox.innerHTML =
+                    '<p><strong>Check timing:</strong> Starting in 2026, people whose disability began before age 46 may qualify.</p>' +
+                    '<p>Watch for updated rules or explore if another pathway (like SSDI or certification) may apply.</p>';
+            } else {
+                resultBox.className = 'result-box result-info show';
+                resultBox.innerHTML =
+                    '<p><strong>Not sure?</strong> Onset usually means when your condition first met the Social Security definition of disability.</p>' +
+                    '<p>Talk with a provider or benefits counselor to document this clearly.</p>';
+            }
+        }
+
+        function handleBenefitChange() {
+            const checkboxes = document.querySelectorAll('input[name="benefit"]');
+            const resultBox = document.getElementById('benefit-result');
+            const step3 = document.getElementById('step3');
+
+            let values = [];
+            checkboxes.forEach(cb => {
+                if (cb.checked) values.push(cb.value);
+            });
+
+            if (values.includes('none') || values.length === 0) {
+                resultBox.className = 'result-box result-warning show';
+                resultBox.innerHTML =
+                    '<p><strong>Next step:</strong> You may still qualify, but you\'ll likely need a disability certification from a licensed professional.</p>' +
+                    '<p>Ask your doctor or specialist to document that your condition meets Social Security\'s disability criteria and began before the age limit.</p>';
+                step3.style.display = 'none';
+            } else {
+                resultBox.className = 'result-box result-success show';
+                resultBox.innerHTML =
+                    '<p><strong>✓ You\'re on track:</strong> These benefits or certifications are accepted paths for ABLE eligibility.</p>';
+                step3.style.display = 'block';
+            }
+        }
+
+        document.querySelectorAll('input[name="benefit"]').forEach(cb => {
+            cb.addEventListener('change', handleBenefitChange);
+        });
+
+        function addExpense() {
+            const description = document.getElementById('expense-description').value.trim();
+            const date = document.getElementById('expense-date').value;
+            const amount = parseFloat(document.getElementById('expense-amount').value);
+            const category = document.getElementById('expense-category').value;
+
+            if (!description || !date || !amount || !category) {
+                alert('Please fill in all fields.');
+                return;
+            }
+
+            const isQDE = category === 'qde';
+
+            expenses.push({
+                description,
+                date,
+                amount,
+                isQDE
+            });
+
+            totalContributed += amount;
+            renderExpenses();
+
+            document.getElementById('expense-description').value = '';
+            document.getElementById('expense-date').value = '';
+            document.getElementById('expense-amount').value = '';
+            document.getElementById('expense-category').value = '';
+        }
+
+        function renderExpenses() {
+            const list = document.getElementById('expense-list');
+            list.innerHTML = '';
+
+            expenses.forEach((exp, index) => {
+                const item = document.createElement('div');
+                item.className = 'expense-item';
+
+                const left = document.createElement('div');
+                left.innerHTML =
+                    '<div><strong>' + exp.description + '</strong></div>' +
+                    '<div style="font-size: 0.875rem; color: var(--text-muted);">' + exp.date + '</div>' +
+                    '<span class="tag ' + (exp.isQDE ? 'tag-qde' : 'tag-non-qde') + '">' +
+                    (exp.isQDE ? 'Qualified Expense' : 'Non-Qualified / Unsure') +
+                    '</span>';
+
+                const right = document.createElement('div');
+                right.style.display = 'flex';
+                right.style.alignItems = 'center';
+                right.innerHTML =
+                    '<div style="font-size: 1.125rem; font-weight: 600; margin-right: 0.5rem;">$' + exp.amount.toFixed(2) + '</div>' +
+                    '<button class="remove-btn" data-index="' + index + '">✕</button>';
+
+                item.appendChild(left);
+                item.appendChild(right);
+                list.appendChild(item);
+            });
+
+            const qdeTotal = expenses.filter(e => e.isQDE).reduce((sum, e) => sum + e.amount, 0);
+            const nonQdeTotal = expenses.filter(e => !e.isQDE).reduce((sum, e) => sum + e.amount, 0);
+            const remaining = 19000 - totalContributed;
+
+            document.getElementById('qde-total').textContent = '$' + qdeTotal.toFixed(2);
+            document.getElementById('non-qde-total').textContent = '$' + nonQdeTotal.toFixed(2);
+            document.getElementById('remaining-limit').textContent =
+                '$' + (remaining > 0 ? remaining : 0).toFixed(2);
+        }
+
+        function removeExpense(index) {
+            totalContributed -= expenses[index].amount;
+            expenses.splice(index, 1);
+            renderExpenses();
+        }
+
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('remove-btn')) {
+                const index = parseInt(e.target.getAttribute('data-index'));
+                removeExpense(index);
+            }
+        });
+    </script>
+</body>
+</html>

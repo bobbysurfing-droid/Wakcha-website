@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Wakcha Group</title>
+    <meta name="description" content="Insights on ABLE accounts, health, work, and life">
+    <style>
+        :root {
+            --primary: #01687A;
+            --accent: #A08982;
+            --text: #111827;
+            --text-muted: #6B7280;
+            --border: #E5E7EB;
+            --bg-card: #F9FAFB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: #FFFFFF;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            border-bottom: 2px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--primary);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.125rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Blog Posts */
+        .blog-posts {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .blog-post {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.2s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .blog-post:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .blog-post h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-meta {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .blog-excerpt {
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        .blog-tag {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            margin-right: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+        }
+
+        .empty-state h2 {
+            color: var(--text);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #F9FAFB;
+            border-top: 1px solid var(--border);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            nav .container {
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="/">HOME</a>
+            <a href="/navigator.html">ABLE Navigator</a>
+            <a href="/about.html">About</a>
+            <a href="/blog.html" class="active">Blog</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>Blog</h1>
+        <p class="subtitle">Insights on ABLE, Health, Work, and Life</p>
+
+        <div class="blog-posts" id="blog-posts">
+            <!-- Blog posts will be loaded here dynamically -->
+            <div class="empty-state">
+                <h2>Coming Soon</h2>
+                <p>Weekly insights on ABLE accounts, health navigation, meaningful work, and living well with disability.</p>
+                <p style="margin-top: 1rem;">Use the Netlify CMS admin panel to create your first blog post!</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p><strong>Wakcha Group Digital Hub. Made To Equip You. Adapt. Endure. Thrive.</strong></p>
+        <p>Built by Bobby Lucas | Wakcha Group | <a href="mailto:bobbylucas.info@gmail.com">bobbylucas.info@gmail.com</a></p>
+    </footer>
+
+    <script>
+        // This will fetch and display blog posts from Netlify CMS
+        // For now, shows placeholder until you create posts
+        async function loadBlogPosts() {
+            try {
+                const response = await fetch('/blog/posts.json');
+                if (!response.ok) throw new Error('No posts yet');
+                
+                const posts = await response.json();
+                const container = document.getElementById('blog-posts');
+                
+                if (posts.length === 0) return;
+                
+                container.innerHTML = posts.map(post => `
+                    <a href="/blog/${post.slug}.html" class="blog-post">
+                        <h2>${post.title}</h2>
+                        <div class="blog-meta">${new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</div>
+                        <p class="blog-excerpt">${post.excerpt}</p>
+                        ${post.tags ? post.tags.map(tag => `<span class="blog-tag">${tag}</span>`).join('') : ''}
+                    </a>
+                `).join('');
+            } catch (error) {
+                console.log('No blog posts yet - that\'s okay!');
+            }
+        }
+
+        loadBlogPosts();
+    </script>
+</body>
+</html>

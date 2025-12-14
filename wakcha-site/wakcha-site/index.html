@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wakcha Group - ABLE. Health. Work. Life.</title>
+    <meta name="description" content="Wakcha Group Digital Hub. Made To Equip You. Adapt. Endure. Thrive.">
+    <style>
+        :root {
+            --primary: #01687A;
+            --accent: #A08982;
+            --text: #111827;
+            --text-muted: #6B7280;
+            --border: #E5E7EB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: #FFFFFF;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            border-bottom: 2px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 3rem 1.5rem;
+        }
+
+        .logo-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .logo-container img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            margin-bottom: 2rem;
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.875rem 2rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: #02556A;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(1, 104, 122, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            margin-left: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: #F9FAFB;
+            border-top: 1px solid var(--border);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .tagline {
+                font-size: 1.25rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .btn-secondary {
+                margin-left: 0;
+                margin-top: 0.5rem;
+            }
+
+            nav .container {
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="/" class="active">HOME</a>
+            <a href="/navigator.html">ABLE Navigator</a>
+            <a href="/about.html">About</a>
+            <a href="/blog.html">Blog</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="logo-container">
+                <img src="/images/wakcha-logo.png" alt="Wakcha Group Logo">
+                <p class="tagline">ABLE. Health. Work. Life.</p>
+                <p class="subtitle">Wakcha Group Digital Hub. Made To Equip You. Adapt. Endure. Thrive.</p>
+                <div style="margin-top: 2rem;">
+                    <a href="/navigator.html" class="btn">Start ABLE Navigator</a>
+                    <a href="/about.html" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p><strong>Wakcha Group Digital Hub. Made To Equip You. Adapt. Endure. Thrive.</strong></p>
+        <p>Built by Bobby Lucas | Wakcha Group | <a href="mailto:bobbylucas.info@gmail.com">bobbylucas.info@gmail.com</a></p>
+    </footer>
+</body>
+</html>

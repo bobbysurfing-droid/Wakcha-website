@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Wakcha Group</title>
+    <meta name="description" content="Learn about Wakcha Group and Bobby Lucas">
+    <style>
+        :root {
+            --primary: #01687A;
+            --accent: #A08982;
+            --text: #111827;
+            --text-muted: #6B7280;
+            --border: #E5E7EB;
+            --bg-card: #F9FAFB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: #FFFFFF;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            border-bottom: 2px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--primary);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem;
+        }
+
+        .avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            display: block;
+            border: 4px solid var(--primary);
+        }
+
+        .about-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .about-content p {
+            margin-bottom: 1rem;
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        /* Contact Form */
+        .contact-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .contact-section h2 {
+            margin-top: 0;
+            text-align: center;
+        }
+
+        .contact-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.875rem 2rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: #02556A;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(1, 104, 122, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: #F9FAFB;
+            border-top: 1px solid var(--border);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            nav .container {
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="/">HOME</a>
+            <a href="/navigator.html">ABLE Navigator</a>
+            <a href="/about.html" class="active">About</a>
+            <a href="/blog.html">Blog</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>About</h1>
+
+        <img src="/images/bobby-avatar.png" alt="Bobby Lucas" class="avatar">
+
+        <div class="about-content">
+            <h2>Wakcha Group</h2>
+            
+            <p>After thirty years helping complex public users with remarkable teams in federal service Bobby Lucas created Wakcha Group to help people and organizations tackle the challenges they face with clear thinking and grounded optimism.</p>
+
+            <p>That perspective was shaped not only by work itself, but by learning—quietly and over time—how to excel with cerebral palsy.</p>
+
+            <p>Wakcha draws its name from a Quechua word where challenge and communal responsibility coexist. That idea anchors the company's purpose: to build practical frameworks that strengthen self-reliance, adaptability, and long-term performance.</p>
+
+            <p>Wakcha uses hard-earned lessons into systems that help people and organizations adapt, endure, and thrive. That's not mere self-talk or success compound when people are equipped with clarity, agency, tools that last, and a strong community.</p>
+
+            <p>Recently he has been teaching.</p>
+
+            <p>And along the way there is room for joy—the quiet, earned kind that reminds us life doesn't just demand endurance; it offers possibility.</p>
+        </div>
+
+        <div class="contact-section">
+            <h2>Let's Work Together</h2>
+            <p class="contact-subtitle">Get in touch so we can start working together.</p>
+
+            <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                <input type="hidden" name="form-name" value="contact">
+                <p style="display: none;">
+                    <label>Don't fill this out: <input name="bot-field"></label>
+                </p>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name *</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">Last Name *</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+
+                <button type="submit" class="btn">Send</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p><strong>Wakcha Group Digital Hub. Made To Equip You. Adapt. Endure. Thrive.</strong></p>
+        <p>Built by Bobby Lucas | Wakcha Group | <a href="mailto:bobbylucas.info@gmail.com">bobbylucas.info@gmail.com</a></p>
+    </footer>
+</body>
+</html>
